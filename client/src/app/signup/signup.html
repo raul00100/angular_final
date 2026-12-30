@@ -1,0 +1,49 @@
+<form
+  [formGroup]="signupForm"
+  (ngSubmit)="handleSignup()"
+  class="flex flex-col border-2 border-black rounded-xl w-180 h-120 p-10"
+>
+  <h1 class="text-xl font-semibold text-center mb-7">Create an account</h1>
+
+  <label for="name">Name</label>
+  <input
+    id="name"
+    formControlName="name"
+    placeholder="John"
+    class="border border-black rounded-md px-2 py-1 mb-5"
+  />
+
+  <label for="email">Email</label>
+  <input
+    id="email"
+    formControlName="email"
+    type="email"
+    placeholder="username@gmail.com"
+    class="border border-black rounded-md px-2 py-1 mb-5"
+  />
+
+  <label for="password">Password</label>
+  <input
+    id="password"
+    formControlName="password"
+    type="password"
+    placeholder="*******"
+    class="border border-black rounded-md px-2 py-1 mb-7"
+  />
+
+  <button
+    type="submit"
+    [disabled]="signupForm.invalid"
+    class="bg-blue-600 cursor-pointer rounded-md py-1.5 text-white"
+  >
+    Sign up
+  </button>
+
+  @if (errorMessage()) {
+    <p role="alert" class="mb-4 text-red-600">{{ errorMessage() }}</p>
+  }
+
+  <a routerLink="/login" class="text-center mt-15 hover:underline font-medium"
+    >Already have an account? Log in!</a
+  >
+</form>
