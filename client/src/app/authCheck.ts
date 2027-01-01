@@ -1,9 +1,9 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthSevise } from './services/auth';
+import { AuthService } from './auth/services/auth';
 
 export const authCheck: CanActivateFn = async () => {
-  const auth = inject(AuthSevise);
+  const auth = inject(AuthService);
   const router = inject(Router);
   const token = auth.token();
   const redirect = router.createUrlTree(['/login']);
