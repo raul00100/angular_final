@@ -2,6 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { prisma } from "../lib/prisma.js";
+import { checkAuth } from "../middleware/checkAuth.js";
 
 const auth = Router();
 
@@ -100,6 +101,10 @@ auth.post("/login", async (req, res) => {
     console.error(error);
     return res.status(500).json({ error: "Could not log" });
   }
+});
+
+auth.get("/me", checkAuth, async (req, res) => {
+  return res.json({ user: req.user });
 });
 
 export default auth;
