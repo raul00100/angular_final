@@ -1,3 +1,5 @@
 .DS_Store
 node_modules
 .env
+server/dev.db
+server/dev.db-journal

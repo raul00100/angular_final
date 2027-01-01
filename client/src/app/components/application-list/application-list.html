@@ -10,6 +10,12 @@
     </p>
   }
 
+  @if (message()) {
+    <p class="mb-4 rounded-lg bg-green-50 p-4 text-green-700">
+      {{ message() }}
+    </p>
+  }
+
   @if (!errorMessage() && applications().length === 0) {
     <p class="rounded-xl border border-dashed border-slate-300 p-8 text-center text-slate-600">
       No applications yet.
@@ -28,9 +34,18 @@
             </h2>
             <p class="text-slate-600">{{ application.role }}</p>
           </div>
-          <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
-            {{ application.status }}
-          </span>
+          <div class="flex items-center gap-3">
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+              {{ application.status }}
+            </span>
+            <button
+              type="button"
+              (click)="handleDelete(application.id)"
+              class="rounded-md p-2 text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <ng-icon name="lucideTrash2" size="18px" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <dl class="grid gap-3 text-sm sm:grid-cols-2">

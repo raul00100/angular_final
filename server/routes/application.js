@@ -66,4 +66,27 @@ application.get("/get", checkAuth, async (req, res) => {
   }
 });
 
+application.delete("/delete", checkAuth, async (req, res) => {
+  const { id } = req.body ?? {};
+
+  if (!id || !Number.isInteger(id)) {
+    return res.status(400).json({ error: "invalid id" });
+  }
+
+  try {
+    await prisma.application.delete({
+      where: { id, userId: req.userId },
+    });
+
+    return res.json({ message: "the application was successfully deleted" });
+  } catch (error) {
+    if (error?.code === "P2025") {
+      return res.status(404).json({ error: "application not found" });
+    }
+
+    console.error(error);
+    return res.status(500).json({ error: "could not delete an application" });
+  }
+});
+
 export default application;

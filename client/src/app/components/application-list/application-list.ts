@@ -1,5 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal, OnInit } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideTrash2 } from '@ng-icons/lucide';
 import { AuthService } from '../../auth/services/auth';
 
 interface Application {
@@ -16,20 +18,24 @@ interface Application {
 }
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, NgIcon],
+  providers: [provideIcons({ lucideTrash2 })],
   selector: 'app-application-list',
   templateUrl: './application-list.html',
 })
 export class ApplicationList implements OnInit {
-  private auth = inject(AuthService);
+  protected auth = inject(AuthService);
+
+  protected deletingId = signal<number | null>(null);
   protected applications = signal<Application[]>([]);
   protected errorMessage = signal('');
+  protected message = signal('');
 
   ngOnInit(): void {
     void this.handleFetch();
   }
 
-  private async handleFetch(): Promise<void> {
+  async handleFetch(): Promise<void> {
     this.errorMessage.set('');
 
     try {
@@ -47,8 +53,42 @@ export class ApplicationList implements OnInit {
       }
 
       this.applications.set(data.application);
-    } catch {
-      this.errorMessage.set('could not connect to the server');
+    } catch (error) {
+      this.errorMessage.set(
+        error instanceof Error ? error.message : 'Could not fetch the applications',
+      );
+    }
+  }
+
+  async handleDelete(applicationId: number): Promise<void> {
+    if (!Number.isSafeInteger(applicationId) || applicationId <= 0) {
+      throw new Error('Invalid application id');
+    }
+
+    try {
+      const response = await fetch('http://localhost:3000/api/application/delete', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${this.auth.token()}`,
+        },
+        body: JSON.stringify({ id: applicationId }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error);
+      }
+
+      this.applications.update((applications) =>
+        applications.filter((application) => application.id !== applicationId),
+      );
+      this.message.set(data.message);
+    } catch (error) {
+      this.errorMessage.set(
+        error instanceof Error ? error.message : 'Could not delete application',
+      );
     }
   }
 }
