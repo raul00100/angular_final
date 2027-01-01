@@ -94,7 +94,7 @@ auth.post("/login", async (req, res) => {
       expiresIn: "1h",
     });
 
-    return res.status(201).json({
+    return res.json({
       token,
     });
   } catch (error) {

@@ -52,4 +52,18 @@ application.post("/add", checkAuth, async (req, res) => {
   }
 });
 
+application.get("/get", checkAuth, async (req, res) => {
+  try {
+    const application = await prisma.application.findMany({
+      where: { userId: req.userId },
+      omit: { userId: true },
+    });
+
+    return res.json({ application });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "could not create an application" });
+  }
+});
+
 export default application;

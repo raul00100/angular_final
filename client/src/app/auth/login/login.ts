@@ -43,8 +43,8 @@ export class Login {
       const data: { token: string } = await response.json();
       this.auth.setToken(data.token);
       await this.router.navigateByUrl('/home');
-    } catch (error) {
-      this.errorMessage.set('could not connect. something went wrong');
+    } catch {
+      this.errorMessage.set('could not connect to the server');
     }
   }
 }

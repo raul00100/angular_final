@@ -12,7 +12,6 @@ export class ApplicationForm {
   private auth = inject(AuthService);
   protected errorMessage = signal('');
   protected message = signal('');
-  protected token = this.auth.token();
 
   applicationForm = this.fb.nonNullable.group({
     company: ['', Validators.required],
@@ -38,7 +37,7 @@ export class ApplicationForm {
         method: 'POST',
         headers: {
           'Content-type': 'application/json',
-          Authorization: `Bearer ${this.token}`,
+          Authorization: `Bearer ${this.auth.token()}`,
         },
         body: JSON.stringify(this.applicationForm.getRawValue()),
       });
@@ -52,7 +51,7 @@ export class ApplicationForm {
 
       this.message.set(data.message);
     } catch {
-      this.errorMessage.set('could not connect to the server. please try again.');
+      this.errorMessage.set('could not connect to the server');
     }
   }
 }

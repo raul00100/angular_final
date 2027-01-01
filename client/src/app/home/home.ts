@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { ApplicationForm } from '../components/application-form/application-form';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [ApplicationForm],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-home',
   templateUrl: './home.html',
+  host: { class: 'block min-h-screen w-full' },
 })
 export class Home {}

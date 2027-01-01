@@ -6,7 +6,6 @@ export class AuthService {
 
   setToken(token: string) {
     localStorage.setItem('token', token);
-
     this.token.set(token);
   }
 

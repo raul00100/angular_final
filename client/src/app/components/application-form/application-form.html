@@ -1,82 +1,84 @@
-<form
-  [formGroup]="applicationForm"
-  (ngSubmit)="submit()"
-  class="flex flex-col border-2 border-black rounded-xl w-180 p-10"
->
-  <h1 class="text-xl font-semibold text-center mb-7">Add an application</h1>
-
-  @if (errorMessage()) {
-    <p role="alert" class="mb-4 text-red-600">{{ errorMessage() }}</p>
-  }
-
-  @if (message()) {
-    <p role="status" class="mb-4 text-green-700">{{ message() }}</p>
-  }
-
-  <label for="company">Company *</label>
-  <input
-    id="company"
-    type="text"
-    formControlName="company"
-    required
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="role">Role *</label>
-  <input
-    id="role"
-    type="text"
-    formControlName="role"
-    required
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="location">Location</label>
-  <input
-    id="location"
-    type="text"
-    formControlName="location"
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="salaryNote">Salary</label>
-  <input
-    id="salaryNote"
-    type="text"
-    formControlName="salaryNote"
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="appliedDate">Applied date *</label>
-  <input
-    id="appliedDate"
-    type="date"
-    formControlName="appliedDate"
-    required
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="link">Link</label>
-  <input
-    id="link"
-    type="url"
-    formControlName="link"
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
-
-  <label for="notes">Notes</label>
-  <textarea
-    id="notes"
-    formControlName="notes"
-    class="border border-black rounded-md px-2 py-1 mb-7"
-    rows="4"
-  ></textarea>
-
-  <button
-    type="submit"
-    [disabled]="applicationForm.invalid"
-    class="bg-blue-600 cursor-pointer rounded-md py-1.5 text-white"
+<div class="flex justify-center items-center h-full">
+  <form
+    [formGroup]="applicationForm"
+    (ngSubmit)="submit()"
+    class="flex flex-col border-2 border-black rounded-xl w-180 p-10"
   >
-    Save application
-  </button>
-</form>
+    <h1 class="text-xl font-semibold text-center mb-7">Add an application</h1>
+
+    @if (errorMessage()) {
+      <p role="alert" class="mb-4 text-red-600">{{ errorMessage() }}</p>
+    }
+
+    @if (message()) {
+      <p role="status" class="mb-4 text-green-700">{{ message() }}</p>
+    }
+
+    <label for="company">Company *</label>
+    <input
+      id="company"
+      type="text"
+      formControlName="company"
+      required
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="role">Role *</label>
+    <input
+      id="role"
+      type="text"
+      formControlName="role"
+      required
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="location">Location</label>
+    <input
+      id="location"
+      type="text"
+      formControlName="location"
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="salaryNote">Salary</label>
+    <input
+      id="salaryNote"
+      type="text"
+      formControlName="salaryNote"
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="appliedDate">Applied date *</label>
+    <input
+      id="appliedDate"
+      type="date"
+      formControlName="appliedDate"
+      required
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="link">Link</label>
+    <input
+      id="link"
+      type="url"
+      formControlName="link"
+      class="border border-black rounded-md px-2 py-1 mb-5"
+    />
+
+    <label for="notes">Notes</label>
+    <textarea
+      id="notes"
+      formControlName="notes"
+      class="border border-black rounded-md px-2 py-1 mb-7"
+      rows="4"
+    ></textarea>
+
+    <button
+      type="submit"
+      [disabled]="applicationForm.invalid"
+      class="bg-blue-600 cursor-pointer rounded-md py-1.5 text-white"
+    >
+      Save application
+    </button>
+  </form>
+</div>
