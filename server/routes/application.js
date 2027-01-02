@@ -89,4 +89,78 @@ application.delete("/delete", checkAuth, async (req, res) => {
   }
 });
 
+application.patch("/edit", checkAuth, async (req, res) => {
+  const body = req.body ?? {};
+  const { id } = body;
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "Invalid id" });
+  }
+
+  const fields = [
+    "company",
+    "role",
+    "location",
+    "status",
+    "salaryNote",
+    "appliedDate",
+    "link",
+    "notes",
+  ];
+
+  const data = Object.fromEntries(
+    fields
+      .filter((field) => body[field] !== undefined)
+      .map((field) => [field, body[field]]),
+  );
+
+  if (Object.keys(data).length === 0) {
+    return res.status(400).json({ error: "no fields to update" });
+  }
+
+  for (const field of fields) {
+    if (!(field in data)) continue;
+
+    const value = data[field];
+    const optional = ["location", "salaryNote", "link", "notes"].includes(
+      field,
+    );
+
+    if (value === null && optional) continue;
+    if (typeof value !== "string" || (!optional && value.trim() === "")) {
+      return res.status(400).json({ error: `invalid ${field}` });
+    }
+
+    data[field] = value.trim() || null;
+  }
+
+  if ("appliedDate" in data) {
+    if (typeof data.appliedDate !== "string") {
+      return res.status(400).json({ error: "Invalid applied date" });
+    }
+
+    const date = new Date(data.appliedDate);
+    if (Number.isNaN(date.getTime())) {
+      return res.status(400).json({ error: "invalid applied date" });
+    }
+    data.appliedDate = date;
+  }
+
+  try {
+    await prisma.application.update({
+      where: { id, userId: req.userId },
+      data,
+    });
+
+    return res.json({ message: "Application was successfully updated" });
+  } catch (error) {
+    if (error?.code === "P2025") {
+      return res.status(404).json({ error: "Application not found" });
+    }
+
+    console.error(error);
+    return res.status(500).json({ error: "could not update application" });
+  }
+});
+
 export default application;

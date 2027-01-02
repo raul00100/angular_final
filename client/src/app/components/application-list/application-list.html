@@ -5,7 +5,7 @@
   </header>
 
   @if (errorMessage()) {
-    <p role="alert" class="mb-4 rounded-lg bg-red-50 p-4 text-red-700">
+    <p class="mb-4 rounded-lg bg-red-50 p-4 text-red-700">
       {{ errorMessage() }}
     </p>
   }
@@ -40,10 +40,18 @@
             </span>
             <button
               type="button"
+              (click)="openEditModal(application)"
+              class="rounded-md p-2 text-slate-600 transition hover:bg-slate-100 hover:text-blue-700"
+            >
+              <ng-icon name="lucidePencil" size="18px" />
+            </button>
+            <button
+              type="button"
               (click)="handleDelete(application.id)"
+              [disabled]="deletingId() === application.id"
               class="rounded-md p-2 text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <ng-icon name="lucideTrash2" size="18px" aria-hidden="true" />
+              <ng-icon name="lucideTrash2" size="18px" />
             </button>
           </div>
         </div>
@@ -93,3 +101,11 @@
     }
   </ul>
 </section>
+
+@if (editingApplication(); as application) {
+  <app-application-edit-modal
+    [application]="application"
+    (closed)="closeEditModal()"
+    (saved)="handleEditSaved($event)"
+  />
+}

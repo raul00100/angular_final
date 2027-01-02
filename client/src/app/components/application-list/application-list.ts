@@ -1,25 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideTrash2 } from '@ng-icons/lucide';
+import { lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
 import { AuthService } from '../../auth/services/auth';
-
-interface Application {
-  id: number;
-  company: string;
-  role: string;
-  location: string | null;
-  status: string;
-  salaryNote: string | null;
-  appliedDate: string;
-  link: string | null;
-  notes: string | null;
-  createdAt: string;
-}
+import { ApplicationEditModal } from '../application-edit-modal/application-edit-modal';
+import { Application } from '../../models/application';
 
 @Component({
-  imports: [DatePipe, NgIcon],
-  providers: [provideIcons({ lucideTrash2 })],
+  imports: [DatePipe, NgIcon, ApplicationEditModal],
+  providers: [provideIcons({ lucidePencil, lucideTrash2 })],
   selector: 'app-application-list',
   templateUrl: './application-list.html',
 })
@@ -30,6 +19,7 @@ export class ApplicationList implements OnInit {
   protected applications = signal<Application[]>([]);
   protected errorMessage = signal('');
   protected message = signal('');
+  protected editingApplication = signal<Application | null>(null);
 
   ngOnInit(): void {
     void this.handleFetch();
@@ -65,6 +55,10 @@ export class ApplicationList implements OnInit {
       throw new Error('Invalid application id');
     }
 
+    this.errorMessage.set('');
+    this.message.set('');
+    this.deletingId.set(applicationId);
+
     try {
       const response = await fetch('http://localhost:3000/api/application/delete', {
         method: 'DELETE',
@@ -89,6 +83,24 @@ export class ApplicationList implements OnInit {
       this.errorMessage.set(
         error instanceof Error ? error.message : 'Could not delete application',
       );
+    } finally {
+      this.deletingId.set(null);
     }
+  }
+
+  protected openEditModal(application: Application): void {
+    this.errorMessage.set('');
+    this.message.set('');
+    this.editingApplication.set(application);
+  }
+
+  protected closeEditModal(): void {
+    this.editingApplication.set(null);
+  }
+
+  protected async handleEditSaved(message: string): Promise<void> {
+    this.editingApplication.set(null);
+    this.message.set(message);
+    await this.handleFetch();
   }
 }

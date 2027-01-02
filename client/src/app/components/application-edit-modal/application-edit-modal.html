@@ -1,0 +1,140 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+  (click)="closeModal()"
+>
+  <section
+    class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="mb-5 flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-slate-900">Edit application</h2>
+      <button
+        type="button"
+        [disabled]="isSaving()"
+        (click)="closeModal()"
+        class="rounded-md px-3 py-1 text-xl text-slate-500 hover:bg-slate-100"
+      >
+        &times;
+      </button>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="mb-4 rounded-lg bg-red-50 p-3 text-red-700">
+        {{ errorMessage() }}
+      </p>
+    }
+
+    <form [formGroup]="editForm" (ngSubmit)="save()" class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="edit-company" class="mb-1 block text-sm font-medium text-slate-700">
+          Company *
+        </label>
+        <input
+          id="edit-company"
+          formControlName="company"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="edit-role" class="mb-1 block text-sm font-medium text-slate-700">
+          Role *
+        </label>
+        <input
+          id="edit-role"
+          formControlName="role"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="edit-location" class="mb-1 block text-sm font-medium text-slate-700">
+          Location
+        </label>
+        <input
+          id="edit-location"
+          formControlName="location"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="edit-status" class="mb-1 block text-sm font-medium text-slate-700">
+          Status *
+        </label>
+        <input
+          id="edit-status"
+          formControlName="status"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="edit-salary" class="mb-1 block text-sm font-medium text-slate-700">
+          Salary
+        </label>
+        <input
+          id="edit-salary"
+          formControlName="salaryNote"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="edit-applied-date" class="mb-1 block text-sm font-medium text-slate-700">
+          Applied date *
+        </label>
+        <input
+          id="edit-applied-date"
+          type="date"
+          formControlName="appliedDate"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="edit-link" class="mb-1 block text-sm font-medium text-slate-700"> Link </label>
+        <input
+          id="edit-link"
+          type="url"
+          formControlName="link"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="edit-notes" class="mb-1 block text-sm font-medium text-slate-700">
+          Notes
+        </label>
+        <textarea
+          id="edit-notes"
+          formControlName="notes"
+          rows="4"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end gap-3 sm:col-span-2">
+        <button
+          type="button"
+          [disabled]="isSaving()"
+          (click)="closeModal()"
+          class="rounded-md border border-slate-300 px-4 py-2 text-slate-700 hover:bg-slate-50"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="editForm.invalid || isSaving()"
+          class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ isSaving() ? 'Saving...' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
