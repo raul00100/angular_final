@@ -26,6 +26,7 @@ export async function checkAuth(req, res, next) {
       id: true,
       name: true,
       email: true,
+      tokenVersion: true,
     },
   });
 
@@ -33,7 +34,15 @@ export async function checkAuth(req, res, next) {
     return res.status(401).json({ error: "User not found" });
   }
 
-  req.user = user;
+  if (payload.ver !== user.tokenVersion) {
+    return res.status(401).json({ error: "Session has been invalidated" });
+  }
+
+  req.user = {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+  };
   req.userId = user.id;
 
   return next();

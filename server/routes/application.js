@@ -166,4 +166,28 @@ application.patch("/edit", checkAuth, async (req, res) => {
   }
 });
 
+application.get("/:id", checkAuth, async (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "Invalid application id" });
+  }
+
+  try {
+    const application = await prisma.application.findUnique({
+      where: { id, userId: req.userId },
+      omit: { userId: true },
+    });
+
+    if (!application) {
+      return res.status(404).json({ error: "Application not found" });
+    }
+
+    return res.json({ application });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Could not load application" });
+  }
+});
+
 export default application;

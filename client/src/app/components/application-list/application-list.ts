@@ -17,6 +17,7 @@ export class ApplicationList implements OnInit {
   protected auth = inject(AuthService);
 
   protected deletingId = signal<number | null>(null);
+  protected loadingApplicationId = signal<number | null>(null);
   protected applications = signal<Application[]>([]);
   protected errorMessage = signal('');
   protected message = signal('');
@@ -89,10 +90,36 @@ export class ApplicationList implements OnInit {
     }
   }
 
-  protected openEditModal(application: Application): void {
+  protected async openEditModal(application: Application): Promise<void> {
+    if (this.loadingApplicationId() !== null) return;
+
     this.errorMessage.set('');
     this.message.set('');
-    this.editingApplication.set(application);
+    this.loadingApplicationId.set(application.id);
+
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/application/${application.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${this.auth.token()}`,
+          },
+        },
+      );
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error);
+      }
+
+      this.editingApplication.set(data.application);
+    } catch (error) {
+      this.errorMessage.set(
+        error instanceof Error ? error.message : 'Could not load application',
+      );
+    } finally {
+      this.loadingApplicationId.set(null);
+    }
   }
 
   protected closeEditModal(): void {

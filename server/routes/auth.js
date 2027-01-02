@@ -41,9 +41,11 @@ auth.post("/signup", async (req, res) => {
       },
     });
 
-    const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
-      expiresIn: "1h",
-    });
+    const token = jwt.sign(
+      { sub: user.id, ver: user.tokenVersion },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" },
+    );
 
     return res.status(201).json({
       token,
@@ -90,9 +92,11 @@ auth.post("/login", async (req, res) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
 
-    const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
-      expiresIn: "1h",
-    });
+    const token = jwt.sign(
+      { sub: user.id, ver: user.tokenVersion },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" },
+    );
 
     return res.json({
       token,
@@ -105,6 +109,20 @@ auth.post("/login", async (req, res) => {
 
 auth.get("/me", checkAuth, async (req, res) => {
   return res.json({ user: req.user });
+});
+
+auth.post("/logout", checkAuth, async (req, res) => {
+  try {
+    await prisma.user.update({
+      where: { id: req.userId },
+      data: { tokenVersion: { increment: 1 } },
+    });
+
+    return res.json({ message: "Signed out" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Could not sign out" });
+  }
 });
 
 export default auth;

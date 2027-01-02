@@ -48,6 +48,7 @@
             <button
               type="button"
               (click)="openEditModal(application)"
+              [disabled]="loadingApplicationId() !== null"
               class="rounded-md p-2 text-slate-600 transition hover:bg-slate-100 hover:text-blue-700"
             >
               <ng-icon name="lucidePencil" size="18px" />

@@ -20,6 +20,22 @@
         New application
       </a>
     </nav>
+
+    <div class="mt-auto pt-6">
+      @if (signOutError()) {
+        <p class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          {{ signOutError() }}
+        </p>
+      }
+      <button
+        type="button"
+        [disabled]="isSigningOut()"
+        (click)="signOut()"
+        class="w-full rounded-lg px-4 py-3 text-left font-medium text-slate-600 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {{ isSigningOut() ? 'Signing out...' : 'Sign out' }}
+      </button>
+    </div>
   </aside>
 
   <main class="flex-1">
