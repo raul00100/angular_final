@@ -35,6 +35,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (editForm.controls.company.touched && editForm.controls.company.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Company is required.</p>
+        }
       </div>
 
       <div>
@@ -47,6 +50,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (editForm.controls.role.touched && editForm.controls.role.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Role is required.</p>
+        }
       </div>
 
       <div>
@@ -70,6 +76,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (editForm.controls.status.touched && editForm.controls.status.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Status is required.</p>
+        }
       </div>
 
       <div>
@@ -94,6 +103,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (editForm.controls.appliedDate.touched && editForm.controls.appliedDate.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Applied date is required.</p>
+        }
       </div>
 
       <div class="sm:col-span-2">

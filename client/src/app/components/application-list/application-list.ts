@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
 import { AuthService } from '../../auth/services/auth';
@@ -19,6 +19,15 @@ export class ApplicationList implements OnInit {
   protected deletingId = signal<number | null>(null);
   protected loadingApplicationId = signal<number | null>(null);
   protected applications = signal<Application[]>([]);
+  protected searchTerm = signal('');
+  protected filteredApplications = computed(() => {
+    const query = this.searchTerm().trim().toLocaleLowerCase();
+    if (!query) return this.applications();
+
+    return this.applications().filter((application) =>
+      `${application.company} ${application.role}`.toLocaleLowerCase().includes(query),
+    );
+  });
   protected errorMessage = signal('');
   protected message = signal('');
   protected editingApplication = signal<Application | null>(null);
@@ -53,9 +62,20 @@ export class ApplicationList implements OnInit {
     }
   }
 
+  protected updateSearch(event: Event): void {
+    const input = event.target;
+    if (input instanceof HTMLInputElement) {
+      this.searchTerm.set(input.value);
+    }
+  }
+
   async handleDelete(applicationId: number): Promise<void> {
     if (!Number.isSafeInteger(applicationId) || applicationId <= 0) {
       throw new Error('Invalid application id');
+    }
+
+    if (!window.confirm('Delete this application? This cannot be undone.')) {
+      return;
     }
 
     this.errorMessage.set('');

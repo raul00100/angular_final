@@ -111,6 +111,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (interviewForm.controls.round.touched && interviewForm.controls.round.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Round is required.</p>
+        }
       </div>
 
       <div>
@@ -124,6 +127,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (interviewForm.controls.scheduledAt.touched && interviewForm.controls.scheduledAt.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Scheduled date is required.</p>
+        }
       </div>
 
       <div>
@@ -147,6 +153,9 @@
           required
           class="w-full rounded-md border border-slate-300 px-3 py-2"
         />
+        @if (interviewForm.controls.outcome.touched && interviewForm.controls.outcome.hasError('required')) {
+          <p class="mt-1 text-sm text-red-600">Outcome is required.</p>
+        }
       </div>
 
       <div class="sm:col-span-2">

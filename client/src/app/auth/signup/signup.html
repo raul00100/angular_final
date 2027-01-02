@@ -1,35 +1,54 @@
 <form
   [formGroup]="signupForm"
   (ngSubmit)="handleSignup()"
-  class="flex flex-col border-2 border-black rounded-xl w-180 h-120 p-10"
+  class="flex flex-col border-2 border-black rounded-xl w-180 min-h-120 p-10"
 >
   <h1 class="text-xl font-semibold text-center mb-7">Create an account</h1>
 
-  <label for="name">Name</label>
-  <input
-    id="name"
-    formControlName="name"
-    placeholder="John"
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
+  <div class="mb-5">
+    <label for="name">Name</label>
+    <input
+      id="name"
+      formControlName="name"
+      placeholder="John"
+      class="w-full border border-black rounded-md px-2 py-1"
+    />
+    @if (signupForm.controls.name.touched && signupForm.controls.name.hasError('required')) {
+      <p class="mt-1 text-sm text-red-600">Name is required.</p>
+    }
+  </div>
 
-  <label for="email">Email</label>
-  <input
-    id="email"
-    formControlName="email"
-    type="email"
-    placeholder="username@gmail.com"
-    class="border border-black rounded-md px-2 py-1 mb-5"
-  />
+  <div class="mb-5">
+    <label for="email">Email</label>
+    <input
+      id="email"
+      formControlName="email"
+      type="email"
+      placeholder="username@gmail.com"
+      class="w-full border border-black rounded-md px-2 py-1"
+    />
+    @if (signupForm.controls.email.touched && signupForm.controls.email.hasError('required')) {
+      <p class="mt-1 text-sm text-red-600">Email is required.</p>
+    } @else if (signupForm.controls.email.touched && signupForm.controls.email.hasError('email')) {
+      <p class="mt-1 text-sm text-red-600">Enter a valid email address.</p>
+    }
+  </div>
 
-  <label for="password">Password</label>
-  <input
-    id="password"
-    formControlName="password"
-    type="password"
-    placeholder="*******"
-    class="border border-black rounded-md px-2 py-1 mb-7"
-  />
+  <div class="mb-7">
+    <label for="password">Password</label>
+    <input
+      id="password"
+      formControlName="password"
+      type="password"
+      placeholder="*******"
+      class="w-full border border-black rounded-md px-2 py-1"
+    />
+    @if (signupForm.controls.password.touched && signupForm.controls.password.hasError('required')) {
+      <p class="mt-1 text-sm text-red-600">Password is required.</p>
+    } @else if (signupForm.controls.password.touched && signupForm.controls.password.hasError('minlength')) {
+      <p class="mt-1 text-sm text-red-600">Password must be at least 6 characters.</p>
+    }
+  </div>
 
   <button
     type="submit"

@@ -14,23 +14,33 @@
       <p role="status" class="mb-4 text-green-700">{{ message() }}</p>
     }
 
-    <label for="company">Company *</label>
-    <input
-      id="company"
-      type="text"
-      formControlName="company"
-      required
-      class="border border-black rounded-md px-2 py-1 mb-5"
-    />
+    <div class="mb-5">
+      <label for="company">Company *</label>
+      <input
+        id="company"
+        type="text"
+        formControlName="company"
+        required
+        class="w-full border border-black rounded-md px-2 py-1"
+      />
+      @if (applicationForm.controls.company.touched && applicationForm.controls.company.hasError('required')) {
+        <p class="mt-1 text-sm text-red-600">Company is required.</p>
+      }
+    </div>
 
-    <label for="role">Role *</label>
-    <input
-      id="role"
-      type="text"
-      formControlName="role"
-      required
-      class="border border-black rounded-md px-2 py-1 mb-5"
-    />
+    <div class="mb-5">
+      <label for="role">Role *</label>
+      <input
+        id="role"
+        type="text"
+        formControlName="role"
+        required
+        class="w-full border border-black rounded-md px-2 py-1"
+      />
+      @if (applicationForm.controls.role.touched && applicationForm.controls.role.hasError('required')) {
+        <p class="mt-1 text-sm text-red-600">Role is required.</p>
+      }
+    </div>
 
     <label for="location">Location</label>
     <input
@@ -48,14 +58,19 @@
       class="border border-black rounded-md px-2 py-1 mb-5"
     />
 
-    <label for="appliedDate">Applied date *</label>
-    <input
-      id="appliedDate"
-      type="date"
-      formControlName="appliedDate"
-      required
-      class="border border-black rounded-md px-2 py-1 mb-5"
-    />
+    <div class="mb-5">
+      <label for="appliedDate">Applied date *</label>
+      <input
+        id="appliedDate"
+        type="date"
+        formControlName="appliedDate"
+        required
+        class="w-full border border-black rounded-md px-2 py-1"
+      />
+      @if (applicationForm.controls.appliedDate.touched && applicationForm.controls.appliedDate.hasError('required')) {
+        <p class="mt-1 text-sm text-red-600">Applied date is required.</p>
+      }
+    </div>
 
     <label for="link">Link</label>
     <input

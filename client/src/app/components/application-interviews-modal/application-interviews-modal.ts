@@ -230,6 +230,7 @@ export class ApplicationInterviewsModal implements OnInit {
     }
 
     if (this.deletingInterviewId() !== null) return;
+    if (!window.confirm('Delete this interview? This cannot be undone.')) return;
 
     this.errorMessage.set('');
     this.successMessage.set('');
