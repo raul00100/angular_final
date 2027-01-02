@@ -1,8 +1,11 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { checkAuth } from "../middleware/checkAuth.js";
+import interview from "./interview.js";
 
 const application = Router();
+
+application.use("/:applicationId/interviews", interview);
 
 application.post("/add", checkAuth, async (req, res) => {
   const { company, role, location, salaryNote, appliedDate, link, notes } =

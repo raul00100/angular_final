@@ -3,11 +3,12 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
 import { AuthService } from '../../auth/services/auth';
+import { ApplicationInterviewsModal } from '../application-interviews-modal/application-interviews-modal';
 import { ApplicationEditModal } from '../application-edit-modal/application-edit-modal';
 import { Application } from '../../models/application';
 
 @Component({
-  imports: [DatePipe, NgIcon, ApplicationEditModal],
+  imports: [DatePipe, NgIcon, ApplicationEditModal, ApplicationInterviewsModal],
   providers: [provideIcons({ lucidePencil, lucideTrash2 })],
   selector: 'app-application-list',
   templateUrl: './application-list.html',
@@ -20,6 +21,7 @@ export class ApplicationList implements OnInit {
   protected errorMessage = signal('');
   protected message = signal('');
   protected editingApplication = signal<Application | null>(null);
+  protected interviewsApplication = signal<Application | null>(null);
 
   ngOnInit(): void {
     void this.handleFetch();
@@ -96,6 +98,16 @@ export class ApplicationList implements OnInit {
 
   protected closeEditModal(): void {
     this.editingApplication.set(null);
+  }
+
+  protected openInterviews(application: Application): void {
+    this.errorMessage.set('');
+    this.message.set('');
+    this.interviewsApplication.set(application);
+  }
+
+  protected closeInterviews(): void {
+    this.interviewsApplication.set(null);
   }
 
   protected async handleEditSaved(message: string): Promise<void> {

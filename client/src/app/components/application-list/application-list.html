@@ -40,6 +40,13 @@
             </span>
             <button
               type="button"
+              (click)="openInterviews(application)"
+              class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-blue-700"
+            >
+              Interviews
+            </button>
+            <button
+              type="button"
               (click)="openEditModal(application)"
               class="rounded-md p-2 text-slate-600 transition hover:bg-slate-100 hover:text-blue-700"
             >
@@ -107,5 +114,12 @@
     [application]="application"
     (closed)="closeEditModal()"
     (saved)="handleEditSaved($event)"
+  />
+}
+
+@if (interviewsApplication(); as application) {
+  <app-application-interviews-modal
+    [application]="application"
+    (closed)="closeInterviews()"
   />
 }

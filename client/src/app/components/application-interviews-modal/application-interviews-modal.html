@@ -1,0 +1,155 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+  (click)="closeModal()"
+>
+  <section
+    class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="mb-6 flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Interviews</h2>
+        <p class="text-slate-600">{{ application.company }} &mdash; {{ application.role }}</p>
+      </div>
+      <button
+        type="button"
+        [disabled]="isSaving()"
+        (click)="closeModal()"
+        class="rounded-md px-3 py-1 text-xl text-slate-500 hover:bg-slate-100"
+      >
+        &times;
+      </button>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="mb-4 rounded-lg bg-red-50 p-3 text-red-700">
+        {{ errorMessage() }}
+      </p>
+    }
+
+    @if (successMessage()) {
+      <p class="mb-4 rounded-lg bg-green-50 p-3 text-green-700">
+        {{ successMessage() }}
+      </p>
+    }
+
+    <section class="mb-8">
+      <h3 class="mb-3 text-lg font-semibold text-slate-900">Scheduled interviews</h3>
+
+      @if (isLoading()) {
+        <p class="text-slate-600">Loading interviews...</p>
+      } @else if (interviews().length === 0) {
+        <p class="rounded-lg border border-dashed border-slate-300 p-4 text-slate-600">
+          No interviews yet.
+        </p>
+      } @else {
+        <ul class="flex flex-col gap-3">
+          @for (interview of interviews(); track interview.id) {
+            <li class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-semibold text-slate-900">{{ interview.round }}</h4>
+                  <p class="text-sm text-slate-600">
+                    {{ interview.scheduledAt | date: 'medium' }}
+                  </p>
+                </div>
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+                  {{ interview.outcome }}
+                </span>
+              </div>
+
+              @if (interview.interviewerName) {
+                <p class="mt-2 text-sm text-slate-700">
+                  Interviewer: {{ interview.interviewerName }}
+                </p>
+              }
+              @if (interview.notes) {
+                <p class="mt-2 whitespace-pre-wrap text-sm text-slate-700">
+                  {{ interview.notes }}
+                </p>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <form
+      [formGroup]="interviewForm"
+      (ngSubmit)="createInterview()"
+      class="grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2"
+    >
+      <h3 class="text-lg font-semibold text-slate-900 sm:col-span-2">Add an interview</h3>
+
+      <div>
+        <label for="interview-round" class="mb-1 block text-sm font-medium text-slate-700">
+          Round *
+        </label>
+        <input
+          id="interview-round"
+          formControlName="round"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="interview-scheduled-at" class="mb-1 block text-sm font-medium text-slate-700">
+          Scheduled at *
+        </label>
+        <input
+          id="interview-scheduled-at"
+          type="datetime-local"
+          formControlName="scheduledAt"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="interview-interviewer" class="mb-1 block text-sm font-medium text-slate-700">
+          Interviewer
+        </label>
+        <input
+          id="interview-interviewer"
+          formControlName="interviewerName"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="interview-outcome" class="mb-1 block text-sm font-medium text-slate-700">
+          Outcome *
+        </label>
+        <input
+          id="interview-outcome"
+          formControlName="outcome"
+          required
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="interview-notes" class="mb-1 block text-sm font-medium text-slate-700">
+          Notes
+        </label>
+        <textarea
+          id="interview-notes"
+          formControlName="notes"
+          rows="3"
+          class="w-full rounded-md border border-slate-300 px-3 py-2"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end sm:col-span-2">
+        <button
+          type="submit"
+          [disabled]="interviewForm.invalid || isSaving()"
+          class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ isSaving() ? 'Saving...' : 'Add interview' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
