@@ -118,8 +118,5 @@
 }
 
 @if (interviewsApplication(); as application) {
-  <app-application-interviews-modal
-    [application]="application"
-    (closed)="closeInterviews()"
-  />
+  <app-application-interviews-modal [application]="application" (closed)="closeInterviews()" />
 }

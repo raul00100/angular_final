@@ -65,7 +65,6 @@ export class ApplicationList implements OnInit {
       const response = await fetch('http://localhost:3000/api/application/delete', {
         method: 'DELETE',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${this.auth.token()}`,
         },
         body: JSON.stringify({ id: applicationId }),
